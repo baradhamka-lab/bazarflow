@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+    <link rel="icon" type="fav icon/png" href="fav icon.png">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuditPro</title>
+    <meta name="description" content="Professional YouTube channel audit for small creators in Pakistan. Complete SEO, content, competitor & branding analysis + 30-day action plan.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b1220;
+            --bg-2: #0f172a;
+            --bg-3: #111827;
+            --card: rgba(30, 41, 59, 0.55);
+            --card-solid: #1e293b;
+            --border: rgba(148, 163, 184, 0.12);
+            --border-hover: rgba(45, 212, 191, 0.35);
+            --teal: #2dd4bf;
+            --teal-2: #14b8a6;
+            --teal-dim: rgba(45, 212, 191, 0.12);
+            --teal-glow: rgba(45, 212, 191, 0.25);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --muted-2: #cbd5e1;
+            --white: #ffffff;
+            --radius: 16px;
+            --radius-sm: 12px;
+            --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Animated background orbs */
+        .bg-orbs {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.45;
+            animation: floatOrb 18s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 420px;
+            height: 420px;
+            background: rgba(45, 212, 191, 0.18);
+            top: -120px;
+            right: -80px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 360px;
+            height: 360px;
+            background: rgba(56, 189, 248, 0.12);
+            bottom: 20%;
+            left: -100px;
+            animation-delay: -6s;
+        }
+
+        .orb-3 {
+            width: 280px;
+            height: 280px;
+            background: rgba(20, 184, 166, 0.14);
+            top: 55%;
+            right: 10%;
+            animation-delay: -12s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -40px) scale(1.05); }
+            66% { transform: translate(-20px, 25px) scale(0.95); }
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== NAV ========== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1rem 0;
+            transition: background 0.35s, backdrop-filter 0.35s, border-color 0.35s, padding 0.35s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .nav.scrolled {
+            background: rgba(11, 18, 32, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom-color: var(--border);
+            padding: 0.75rem 0;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-mark {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--teal), #0d9488);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 14px var(--teal-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--muted-2);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--teal);
+        }
+
+        .nav-cta {
+            padding: 0.55rem 1.15rem;
+            background: var(--teal-2);
+            color: var(--white) !important;
+            border-radius: 8px;
+            font-weight: 600 !important;
+            font-size: 0.875rem !important;
+            box-shadow: 0 4px 16px var(--teal-glow);
+            transition: transform 0.25s, background 0.25s, box-shadow 0.25s !important;
+        }
+
+        .nav-cta:hover {
+            background: #0d9488 !important;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px var(--teal-glow);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            padding: 0.4rem;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            padding: 9rem 0 5.5rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem 0.4rem 0.55rem;
+            margin-bottom: 1.75rem;
+            border-radius: 999px;
+            background: var(--teal-dim);
+            border: 1px solid rgba(45, 212, 191, 0.28);
+            font-size: 0.7rem;
+            font-weight: 600;   
+            color: var(--teal);
+            letter-spacing: 0.01em;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.1s forwards;
+        }
+
+        
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--teal);
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.25);
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.25); }
+            50% { box-shadow: 0 0 0 6px rgba(45, 212, 191, 0.1); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 5.5vw, 3.75rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.035em;
+            margin-bottom: 1.35rem;
+            max-width: 18ch;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.2s forwards;
+        }
+
+        .hero h1 .accent {
+            background: linear-gradient(135deg, var(--teal) 0%, #5eead4 50%, #67e8f9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: clamp(1.05rem, 2vw, 1.25rem);
+            color: var(--muted-2);
+            max-width: 36rem;
+            margin: 0 auto 2.25rem;
+            line-height: 1.7;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.35s forwards;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.5s forwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.95rem 1.75rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            color: var(--white);
+            box-shadow: 0 6px 22px rgba(20, 184, 166, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 36px rgba(20, 184, 166, 0.45);
+            background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(30, 41, 59, 0.6);
+            color: var(--text);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: rgba(148, 163, 184, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .hero-trust {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1.25rem 1.75rem;
+            font-size: 0.875rem;
+            color: var(--muted);
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.65s forwards;
+        }
+
+        .hero-trust span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .hero-trust svg {
+            width: 16px;
+            height: 16px;
+            color: var(--teal);
+            flex-shrink: 0;
+        }
+
+        /* ========== TRUST STRIP ========== */
+        .trust-strip {
+            padding: 2.25rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .trust-item {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .trust-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .trust-item .num {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--teal);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.2rem;
+        }
+
+        .trust-item .label {
+            font-size: 0.8125rem;
+            color: var(--muted);
+        }
+
+        /* ========== SECTIONS ========== */
+        section {
+            padding: 5.5rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        section.alt {
+            background: rgba(15, 23, 42, 0.45);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 36rem;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+            font-weight: 750;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.85rem;
+            line-height: 1.25;
+        }
+
+        .section-header p {
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--teal);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+        .reveal-delay-6 { transition-delay: 0.6s; }
+
+        /* ========== PROBLEM CARDS ========== */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem;
+        }
+
+        .problem-card {
+            padding: 1.5rem 1.35rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        .problem-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+        }
+
+        .problem-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(239, 68, 68, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: #f87171;
+        }
+
+        .problem-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .problem-card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.01em;
+        }
+
+        .problem-card p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        /* ========== AUDIENCE ========== */
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.15rem;
+        }
+
+        .audience-card {
+            padding: 1.75rem 1.4rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            text-align: center;
+            transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        .audience-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .audience-emoji {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+            line-height: 1;
+        }
+
+        .audience-card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.45rem;
+        }
+
+        .audience-card p {
+            font-size: 0.875rem;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        /* ========== SERVICE HIGHLIGHT ========== */
+        .service-intro {
+            text-align: center;
+            max-width: 40rem;
+            margin: 0 auto 3rem;
+        }
+
+        .service-intro p {
+            color: var(--muted-2);
+            font-size: 1.1rem;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .service-item {
+            padding: 2rem 1.5rem;
+            background: linear-gradient(160deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.5));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--teal), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-item:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-item:hover::before {
+            opacity: 1;
+        }
+
+        .service-item .icon-wrap {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--teal-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.15rem;
+            color: var(--teal);
+        }
+
+        .service-item .icon-wrap svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .service-item h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-item p {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* ========== DELIVERABLES ========== */
+        .deliverables-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .deliverable-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.25rem 1.35rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .deliverable-item:hover {
+            border-color: var(--border-hover);
+            transform: translateX(4px);
+        }
+
+        .check-icon {
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            border-radius: 50%;
+            background: var(--teal-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+            color: var(--teal);
+        }
+
+        .check-icon svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .deliverable-item h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .deliverable-item p {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* ========== BENEFITS ========== */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem;
+        }
+
+        .benefit-card {
+            padding: 1.75rem 1.4rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            text-align: center;
+            transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        .benefit-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+        }
+
+        .benefit-card .icon-wrap {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 1.15rem;
+            border-radius: 14px;
+            background: var(--teal-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--teal);
+        }
+
+        .benefit-card .icon-wrap svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .benefit-card p {
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        /* ========== PROCESS ========== */
+        .process-timeline {
+            max-width: 640px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .process-timeline::before {
+            display: none;
+            /* content: '';
+            position: absolute;
+            left: 23px;
+            top: 12px;
+            bottom: 12px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--teal), rgba(45, 212, 191, 0.15)); */
+        }
+
+        .process-step {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .process-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-num {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(45, 212, 191, 0.2), rgba(20, 184, 166, 0.1));
+            border: 1px solid rgba(45, 212, 191, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--teal);
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 20px rgba(45, 212, 191, 0.15);
+        }
+
+        .step-content h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            padding-top: 0.35rem;
+        }
+
+        .step-content p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonial-rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stars {
+            color: #fbbf24;
+            letter-spacing: 2px;
+            font-size: 1rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.15rem;
+        }
+
+        .testimonial-card {
+            padding: 1.75rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+        }
+
+        .testimonial-card .stars {
+            margin-bottom: 0.85rem;
+            font-size: 0.85rem;
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--muted-2);
+            margin-bottom: 1.25rem;
+            font-style: italic;
+            line-height: 1.65;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-channel {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 0.15rem;
+        }
+
+        /* ========== FAQ ========== */
+        .faq-list {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--card);
+            margin-bottom: 0.75rem;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+
+        .faq-item:hover,
+        .faq-item.open {
+            border-color: rgba(45, 212, 191, 0.25);
+        }
+
+        .faq-btn {
+            width: 100%;
+            padding: 1.2rem 1.35rem;
+            background: transparent;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text);
+            font-family: inherit;
+            transition: background 0.25s;
+        }
+
+        .faq-btn:hover {
+            background: rgba(30, 41, 59, 0.4);
+        }
+
+        .faq-arrow {
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            color: var(--teal);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .faq-item.open .faq-arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 280px;
+        }
+
+        .faq-answer-inner {
+            padding: 0 1.35rem 1.25rem;
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            border-top: 1px solid transparent;
+        }
+
+        .faq-item.open .faq-answer-inner {
+            border-top-color: var(--border);
+            padding-top: 1rem;
+        }
+
+        /* ========== FINAL CTA ========== */
+        .final-cta-section {
+            padding: 4rem 0 5rem;
+        }
+
+        .final-cta {
+            background: linear-gradient(145deg, rgba(20, 184, 166, 0.12) 0%, rgba(15, 23, 42, 0.8) 50%, rgba(13, 148, 136, 0.08) 100%);
+            border: 1px solid rgba(45, 212, 191, 0.22);
+            border-radius: 20px;
+            padding: 3.5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(45, 212, 191, 0.12), transparent 70%);
+            pointer-events: none;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(1.6rem, 3vw, 2.1rem);
+            font-weight: 750;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.85rem;
+            position: relative;
+        }
+
+        .final-cta > p {
+            color: var(--muted-2);
+            font-size: 1.1rem;
+            max-width: 28rem;
+            margin: 0 auto 0.5rem;
+            position: relative;
+        }
+
+        .final-cta .cta-sub {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .final-cta .btn-primary {
+            position: relative;
+            font-size: 1.05rem;
+            padding: 1.05rem 2rem;
+        }
+
+        .final-cta .cta-note {
+            margin-top: 1.35rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+            position: relative;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            padding: 3.5rem 0 2rem;
+            border-top: 1px solid var(--border);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 0.85rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            max-width: 260px;
+            line-height: 1.6;
+        }
+
+        .footer-col h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 0.55rem;
+        }
+
+        .footer-col a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.25s;
+        }
+
+        .footer-col a:hover {
+            color: var(--teal);
+        }
+
+        .footer-bottom {
+            padding-top: 1.75rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-bottom-links a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--teal);
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 960px) {
+            .trust-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem 1rem;
+            }
+
+            .problem-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .audience-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 7.5rem 0 4rem;
+            }
+
+            .problem-grid,
+            .audience-grid,
+            .deliverables-grid,
+            .benefits-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-brand p {
+                max-width: none;
+                margin: 0 auto;
+            }
+
+            .footer-brand .logo {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .final-cta {
+                padding: 2.5rem 1.25rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cta-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .hero-trust {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+        }
+
+        /* Mobile nav overlay */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99;
+            background: rgba(11, 18, 32, 0.97);
+            backdrop-filter: blur(12px);
+            padding: 5rem 1.5rem 2rem;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-nav.open {
+            display: flex;
+        }
+
+        .mobile-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.15rem;
+            font-weight: 500;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--border);
+            transition: color 0.25s;
+        }
+
+        .mobile-nav a:hover {
+            color: var(--teal);
+        }
+
+        .mobile-nav .nav-cta {
+            margin-top: 1rem;
+            text-align: center;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <span class="logo-mark">▶</span>
+                AuditPro
+            </a>
+            <div class="nav-links">
+                <a href="#problems">Problems</a>
+                <a href="#deliverables">What's Included</a>
+                <a href="#process">Process</a>
+                <a href="#faq">FAQ</a>
+                <a href="#cta" class="nav-cta">Book Audit</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#problems" class="mobile-link">Problems</a>
+        <a href="#deliverables" class="mobile-link">What's Included</a>
+        <a href="#process" class="mobile-link">Process</a>  
+        <a href="#faq" class="mobile-link">FAQ</a>
+        <a href="#cta" class="nav-cta mobile-link">Book Audit</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Built for small creators who want real growth
+            </div>
+            <h1>Stop Guessing.<br><span class="accent">Get a Complete YouTube Audit.</span></h1>
+            <p class="hero-sub">Clear, actionable feedback on SEO, content, branding & competitors — plus a 30-day plan so you know exactly what to fix to grow and monetize.</p>
+            <div class="cta-group">
+                <a href="book-audit.html" class="btn btn-primary">
+                    Book Your Audit Now
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#deliverables" class="btn btn-secondary">See What's Included</a>
+            </div>
+            <div class="hero-trust">
+                <span>
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    30-day action plan included
+                </span>
+                <span>
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Detailed strategy report
+                </span>
+                <span>
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Pakistan-focused insights
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <div class="trust-strip">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <div class="num">500+</div>
+                    <div class="label">Channels Analyzed</div>
+                </div>
+                <div class="trust-item">
+                    <div class="num">Pakistan-Focused</div>
+                    <div class="label">Local Growth Strategy</div>
+                </div>
+                <div class="trust-item">
+                    <div class="num">100% Actionable</div>
+                    <div class="label">No Generic Advice</div>
+                </div>
+                <div class="trust-item">
+                    <div class="num">30-Day</div>
+                    <div class="label">Clear Roadmap</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROBLEMS -->
+    <section id="problems">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">The Reality</span>
+                <h2>Why Most Creators Stay Stuck</h2>
+                <p>You post consistently. You try new ideas. Still no growth. Here's what's usually going wrong.</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card reveal reveal-delay-1">
+                    <div class="problem-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/></svg>
+                    </div>
+                    <h3>Uploading without growth</h3>
+                    <p>Posting regularly but views stay flat. The algorithm isn't pushing your content.</p>
+                </div>
+                <div class="problem-card reveal reveal-delay-2">
+                    <div class="problem-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3>Weak thumbnails & titles</h3>
+                    <p>Your packaging doesn't stop the scroll. CTR stays low even on good videos.</p>
+                </div>
+                <div class="problem-card reveal reveal-delay-3">
+                    <div class="problem-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <h3>Poor discoverability</h3>
+                    <p>No real SEO strategy. Videos never surface in search or suggested feeds.</p>
+                </div>
+                <div class="problem-card reveal reveal-delay-4">
+                    <div class="problem-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    </div>
+                    <h3>No clear direction</h3>
+                    <p>Unsure what content actually works. Every upload feels like a gamble.</p>
+                </div>
+                <div class="problem-card reveal reveal-delay-5">
+                    <div class="problem-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                    </div>
+                    <h3>Inconsistent branding</h3>
+                    <p>Channel identity feels random. Viewers don't recognize or remember you.</p>
+                </div>
+                <div class="problem-card reveal reveal-delay-6">
+                    <div class="problem-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3>Low retention</h3>
+                    <p>Viewers drop off early. Watch time suffers and the algorithm loses interest.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUDIENCE -->
+    <section class="alt" id="audience">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Who It's For</span>
+                <h2>Built for Creators Like You</h2>
+                <p>If this sounds like your situation, this audit was made for you.</p>
+            </div>
+            <div class="audience-grid">
+                <div class="audience-card reveal reveal-delay-1">
+                    <span class="audience-emoji">🎬</span>
+                    <h3>Small YouTubers</h3>
+                    <p>100 to 100K subs — ready to break through the plateau.</p>
+                </div>
+                <div class="audience-card reveal reveal-delay-2">
+                    <span class="audience-emoji">🇵🇰</span>
+                    <h3>Pakistan-Based</h3>
+                    <p>Local creators who need strategies that work for regional audiences.</p>
+                </div>
+                <div class="audience-card reveal reveal-delay-3">
+                    <span class="audience-emoji">📈</span>
+                    <h3>Stuck on Growth</h3>
+                    <p>Consistent uploads, but results stay the same month after month.</p>
+                </div>
+                <div class="audience-card reveal reveal-delay-4">
+                    <span class="audience-emoji">💰</span>
+                    <h3>Want to Monetize</h3>
+                    <p>Clear path toward partnership requirements and real revenue.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICE -->
+    <section id="service">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">The Service</span>
+                <h2>YouTube Channel Audit & Analysis</h2>
+                <p>A full professional review focused on the areas that actually move the needle on growth.</p>
+            </div>
+            <div class="service-grid">
+                <div class="service-item reveal reveal-delay-1">
+                    <div class="icon-wrap">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <h3>SEO & Discoverability</h3>
+                    <p>Keywords, titles, descriptions, tags — everything that helps the right viewers find you.</p>
+                </div>
+                <div class="service-item reveal reveal-delay-2">
+                    <div class="icon-wrap">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3>Content Strategy</h3>
+                    <p>What works, what's missing, and where your biggest opportunities sit.</p>
+                </div>
+                <div class="service-item reveal reveal-delay-3">
+                    <div class="icon-wrap">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    </div>
+                    <h3>Growth Framework</h3>
+                    <p>Specific, measurable action items you can start implementing right away.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DELIVERABLES -->
+    <section class="alt" id="deliverables">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">What You Get</span>
+                <h2>Complete Audit Package</h2>
+                <p>Everything you need in one clear report — no fluff, only what drives growth.</p>
+            </div>
+            <div class="deliverables-grid">
+                <div class="deliverable-item reveal reveal-delay-1">
+                    <div class="check-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <div>
+                        <h3>Complete Channel Audit</h3>
+                        <p>Full review of your channel from top to bottom</p>
+                    </div>
+                </div>
+                <div class="deliverable-item reveal reveal-delay-2">
+                    <div class="check-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <div>
+                        <h3>SEO Analysis</h3>
+                        <p>What's blocking discovery and how to fix it</p>
+                    </div>
+                </div>
+                <div class="deliverable-item reveal reveal-delay-3">
+                    <div class="check-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <div>
+                        <h3>Content Strategy Review</h3>
+                        <p>Gaps, winners, and optimization opportunities</p>
+                    </div>
+                </div>
+                <div class="deliverable-item reveal reveal-delay-4">
+                    <div class="check-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <div>
+                        <h3>Competitor Analysis</h3>
+                        <p>What similar channels are doing right (and wrong)</p>
+                    </div>
+                </div>
+                <div class="deliverable-item reveal reveal-delay-5">
+                    <div class="check-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <div>
+                        <h3>Branding Assessment</h3>
+                        <p>Channel identity, consistency, and positioning</p>
+                    </div>
+                </div>
+                <div class="deliverable-item reveal reveal-delay-6">
+                    <div class="check-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <div>
+                        <h3>Thumbnail & Clickability</h3>
+                        <p>Professional feedback to raise click-through rates</p>
+                    </div>
+                </div>
+                <div class="deliverable-item reveal">
+                    <div class="check-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <div>
+                        <h3>Growth Recommendations</h3>
+                        <p>Specific steps tailored to your channel and niche</p>
+                    </div>
+                </div>
+                <div class="deliverable-item reveal">
+                    <div class="check-icon">
+                        <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <div>
+                        <h3>30-Day Action Plan</h3>
+                        <p>Prioritized tasks with a clear timeline</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section id="benefits">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Results</span>
+                <h2>What Changes After Your Audit</h2>
+                <p>When you finally know what's working and what isn't, everything gets clearer.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card reveal reveal-delay-1">
+                    <div class="icon-wrap">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                    </div>
+                    <h3>Clear Direction</h3>
+                    <p>Know exactly what to work on first — no more random guessing.</p>
+                </div>
+                <div class="benefit-card reveal reveal-delay-2">
+                    <div class="icon-wrap">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <h3>Better Discoverability</h3>
+                    <p>Improve SEO so the right people actually find your videos.</p>
+                </div>
+                <div class="benefit-card reveal reveal-delay-3">
+                    <div class="icon-wrap">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                    </div>
+                    <h3>Stronger Branding</h3>
+                    <p>A cohesive, professional identity viewers remember.</p>
+                </div>
+                <div class="benefit-card reveal reveal-delay-4">
+                    <div class="icon-wrap">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                    </div>
+                    <h3>Higher Engagement</h3>
+                    <p>Better retention and more loyal viewers over time.</p>
+                </div>
+                <div class="benefit-card reveal reveal-delay-5">
+                    <div class="icon-wrap">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3>Monetization Ready</h3>
+                    <p>Understand the real path to partnership and revenue.</p>
+                </div>
+                <div class="benefit-card reveal reveal-delay-6">
+                    <div class="icon-wrap">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3>Confident Decisions</h3>
+                    <p>Make moves based on data, not gut feeling alone.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="alt" id="process">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">How It Works</span>
+                <h2>Simple, Clear Process</h2>
+                <p>From signup to your 30-day plan — no confusion, no delay.</p>
+            </div>
+            <div class="process-timeline">
+                <div class="process-step reveal reveal-delay-1">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <h3>Share Your Details</h3>
+                        <p>Tell us about your channel, niche, and growth goals.</p>
+                    </div>
+                </div>
+                <div class="process-step reveal reveal-delay-2">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <h3>We Review Deeply</h3>
+                        <p>Full analysis of content, SEO, branding, and competitors.</p>
+                    </div>
+                </div>
+                <div class="process-step reveal reveal-delay-3">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <h3>We Spot the Gaps</h3>
+                        <p>Identify what's holding you back and where the wins are.</p>
+                    </div>
+                </div>
+                <div class="process-step reveal reveal-delay-4">
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                        <h3>You Get the Report</h3>
+                        <p>Complete audit + prioritized 30-day action plan.</p>
+                    </div>
+                </div>
+                <div class="process-step reveal reveal-delay-5">
+                    <div class="step-num">5</div>
+                    <div class="step-content">
+                        <h3>You Take Action</h3>
+                        <p>Follow the roadmap and start seeing measurable progress.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Social Proof</span>
+                <h2>What Creators Are Saying</h2>
+                <div class="testimonial-rating">
+                    <span class="stars">★★★★★</span>
+                    <span style="color: var(--muted); font-size: 0.9rem;">5.0 average · Trusted by growing creators</span>
+                </div>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal reveal-delay-1">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The audit gave me clarity I didn't have before. I implemented the recommendations and saw about 40% growth in two months."</p>
+                    <p class="testimonial-author">Ali Khan</p>
+                    <p class="testimonial-channel">Tech Tutorials</p>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-2">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Finally got a proper direction for my channel. The 30-day plan was exactly what I needed to stop guessing."</p>
+                    <p class="testimonial-author">Fatima Ahmed</p>
+                    <p class="testimonial-channel">Lifestyle & Travel</p>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-3">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Very detailed and actionable. The SEO insights alone were worth the investment. Highly recommend."</p>
+                    <p class="testimonial-author">Hassan Malik</p>
+                    <p class="testimonial-channel">Business Tips</p>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-4">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Professional, thorough, and actually creator-focused. Best decision I made for my channel this year."</p>
+                    <p class="testimonial-author">Zara Hassan</p>
+                    <p class="testimonial-channel">Educational Content</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="alt" id="faq">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">FAQ</span>
+                <h2>Common Questions</h2>
+                <p>Quick answers before you book.</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item reveal">
+                    <button class="faq-btn">
+                        How long does the audit take?
+                        <svg class="faq-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Most audits are completed within 3–5 business days after we receive your channel details and payment. You'll get a clear timeline when you book.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-btn">
+                        What do I need to provide?
+                        <svg class="faq-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Your channel URL, a short note on your goals (growth, monetization, niche change, etc.), and any specific concerns you want us to focus on. That's it.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-btn">
+                        Is this only for Pakistani creators?
+                        <svg class="faq-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">We specialize in Pakistan-based creators and regional audiences, but the framework works for any small channel. Local insight is a strong advantage if you're targeting Pakistani or South Asian viewers.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-btn">
+                        What if my channel is very small?
+                        <svg class="faq-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Perfect. We work with channels from a few hundred subscribers up to around 100K. Early-stage channels often gain the most from a clear strategy before bad habits set in.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-btn">
+                        Will I get a call or just a written report?
+                        <svg class="faq-arrow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">You receive a detailed written report with the full analysis and 30-day action plan. Optional follow-up clarification is available if something in the report needs discussion.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta-section" id="cta">
+        <div class="container">
+            <div class="final-cta reveal">
+                <h2>Ready to Grow Your Channel?</h2>
+                <p>Stop guessing. Start making decisions based on real insights about your channel.</p>
+                <p class="cta-sub">Your next phase of growth starts with understanding what actually works.</p>
+                <a href="book-audit.html" class="btn btn-primary" style="font-size: 14px;">
+                    Book Your Audit Today
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <p class="cta-note">3–5 business day turnaround · Practical, actionable advice · Built for serious creators</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-mark">▶</span>
+                        AuditPro
+                    </a>
+                    <p>Channel analysis & growth strategy for Pakistan-based creators who are ready to level up.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Service</h4>
+                    <ul>
+                        <li><a href="#service">Audit Overview</a></li>
+                        <li><a href="#process">Process</a></li>
+                        <li><a href="#deliverables">What's Included</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#problems">Common Issues</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">Email</a></li>
+                        <li><a href="">Instagram</a></li>
+                        <li><a href="#">Twitter / X</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 AuditPro. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Nav scroll effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // Mobile menu
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        menuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('open');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileNav.classList.remove('open'));
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.faq-item');
+                const isOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                if (!isOpen) item.classList.add('open');
+            });
+        });
+
+        // Scroll reveal
+        const revealEls = document.querySelectorAll('.reveal, .trust-item');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealEls.forEach(el => observer.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
